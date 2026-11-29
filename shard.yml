@@ -1,0 +1,13 @@
+name: rescry
+version: 0.1.0
+
+authors:
+  - Christopher Phoenix <hello@chrisphoenix.dev>
+
+targets:
+  rescry:
+    main: src/rescry.cr
+
+crystal: '>= 1.22.3'
+
+license: GPL-3.0-or-later
