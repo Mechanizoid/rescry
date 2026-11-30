@@ -1,6 +1,6 @@
 # rescry
 
-A CLI tool for interacting with the retrieving data from the Resmark Systems API.
+A tool for viewing Resmark Systems bookings and automating transactional messaging.
 
 ## Installation
 
@@ -16,7 +16,7 @@ TODO: Write development instructions here
 
 ## Contributing
 
-1. Fork it (<https://github.com/your-github-user/rescry/fork>)
+1. Fork it (<https://github.com/Mechanizoid/rescry/fork>)
 2. Create your feature branch (`git checkout -b my-new-feature`)
 3. Commit your changes (`git commit -am 'Add some feature'`)
 4. Push to the branch (`git push origin my-new-feature`)
