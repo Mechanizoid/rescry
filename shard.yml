@@ -5,8 +5,8 @@ authors:
   - Christopher Phoenix <hello@chrisphoenix.dev>
 
 targets:
-  rescry:
-    main: src/rescry.cr
+  console:
+    main: src/console.cr
 
 crystal: '>= 1.22.3'
 
