@@ -3,7 +3,7 @@
 
 require "uri"
 require "http/client"
-require "./token"
+require "./client/**"
 
 module Rescry
   # Resmark API Client
@@ -17,7 +17,7 @@ module Rescry
         @base_uri = URI.parse("https://app.resmarksystems.com/public/api/")
       end
 
-      @token = Rescry::Token.new(@user, @key, @base_uri)
+      @token = Token.new(@user, @key, @base_uri)
     end
 
     def print
