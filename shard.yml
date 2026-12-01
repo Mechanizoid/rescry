@@ -10,4 +10,8 @@ targets:
 
 crystal: '>= 1.22.3'
 
+dependencies:
+  reply:
+    github: I3oris/reply
+
 license: GPL-3.0-or-later
