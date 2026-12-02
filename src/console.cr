@@ -9,10 +9,9 @@ require "./rescry"
 api_user = ENV["RESMARK_USER"]
 api_key = ENV["RESMARK_API_KEY"]
 
-#client = Rescry::Client.new(api_user, api_key)
-#client.print
+client = Rescry::Client.new(api_user, api_key)
 
-reader = Rescry::CLI::Reader.new
+reader = Rescry::CLI::Reader.new(client)
 reader.run_commands_loop
 
 puts "Goodbye!"

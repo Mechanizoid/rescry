@@ -29,10 +29,17 @@ module Rescry
         @token
       end
 
+      def export
+        {
+          token: value,
+          timestamp: @timestamp
+        }
+      end
+
       # Private methods
 
       private def should_fetch?
-        if start = @timestamp
+        if start = @elapsed
           Time.instant.duration_since(start) > TOKEN_LIFETIME
         else
           true
@@ -42,7 +49,8 @@ module Rescry
       private def fetch
         res = HTTP::Client.post(@endpoint, headers: @header, body: @payload)
         @token = res.body
-        @timestamp = Time.instant
+        @timestamp = Time.utc
+        @elapsed = Time.instant
       end
     end
   end

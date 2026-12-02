@@ -20,13 +20,16 @@ module Rescry
       @token = Token.new(@user, @key, @base_uri)
     end
 
+    def token
+      @token.export
+    end
+
     def print
-      puts "api user: #{@user}"
-      puts "key: #{@key}"
-      puts "scheme: #{@base_uri.scheme}"
-      puts "host: #{@base_uri.host}"
-      puts "path: #{@base_uri.path}"
-      puts "token: #{@token.value}"
+      "user: #{@user} \
+       key: #{@key} \
+       scheme: #{@base_uri.scheme} \
+       host: #{@base_uri.host} \
+       path: #{@base_uri.path}"
     end
   end
 end
