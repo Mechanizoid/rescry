@@ -13,7 +13,6 @@ api_key = ENV["RESMARK_API_KEY"]
 #client.print
 
 reader = Rescry::CLI::Reader.new
-reader.read_loop do |expression|
-  # Eval expression here
-  puts " => #{expression}"
-end
+reader.run_commands_loop
+
+puts "Goodbye!"
