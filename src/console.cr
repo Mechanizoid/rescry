@@ -12,7 +12,7 @@ api_key = ENV["RESMARK_API_KEY"]
 #client = Rescry::Client.new(api_user, api_key)
 #client.print
 
-reader = Reply::Reader.new
+reader = Rescry::CLI::Reader.new
 reader.read_loop do |expression|
   # Eval expression here
   puts " => #{expression}"
