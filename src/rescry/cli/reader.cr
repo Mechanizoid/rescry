@@ -9,7 +9,10 @@ module Rescry
       include Commands
 
       def prompt(io : IO, line_number : Int32, color : Bool) : Nil
-        io << "rescry:#{ sprintf("%03d", line_number) }> "
+        io << "rescry".colorize.red.toggle(color)
+        io << ":"
+        io << sprintf("%03d", line_number)
+        io << "> "
       end
 
       @[Help("Say hi to the user", "Usage: say_hi [name]")]
