@@ -7,6 +7,7 @@ require "../../client.cr"
 module Rescry
   module CLI
     class Reader
+      @[Help("Print details of the active HTTP API connection")]
       def do_print_connection
         output "#{@client.print}"
       end
