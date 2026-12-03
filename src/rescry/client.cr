@@ -25,11 +25,13 @@ module Rescry
     end
 
     def print
-      "user: #{@user} \
-       key: #{@key} \
-       scheme: #{@base_uri.scheme} \
-       host: #{@base_uri.host} \
-       path: #{@base_uri.path}"
+      <<-TEXT
+      user: #{@user}
+      key: #{@key}
+      scheme: #{@base_uri.scheme}
+      host: #{@base_uri.host}
+      path: #{@base_uri.path}
+      TEXT
     end
   end
 end
