@@ -8,15 +8,13 @@ require "./client/**"
 module Rescry
   # Resmark API Client
   class Client
-    getter user : String, key : String, sandbox : Bool
+    getter user : String, key : String
 
-    def initialize(@user, @key, @sandbox = false)
-      if @sandbox
-        @base_uri = URI.parse("https://sandbox.resmarksystems.com/public/api/")
-      else
-        @base_uri = URI.parse("https://app.resmarksystems.com/public/api/")
-      end
-
+    def initialize(@user, @key, *,
+                   subdomain = "app",
+                   root_domain = "resmarksystems.com",
+                   path = "/public/api/")
+      @base_uri = URI.parse("https://#{subdomain}.#{root_domain}#{path}")
       @token = Token.new(@user, @key, @base_uri)
     end
 
