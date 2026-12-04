@@ -28,6 +28,12 @@ module Rescry
         response = @client.manifest(from: from, to: to)
         output "#{response.status}\n#{response.body}"
       end
+
+      @[Help("Retrieve a single order", "Usage: order {id}")]
+      def do_order(id : String)
+        response = @client.order(id)
+        output "#{response.status}\n#{response.body}"
+      end
     end
   end
 end

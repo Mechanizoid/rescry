@@ -19,6 +19,7 @@ module Rescry
                    root_domain = "resmarksystems.com",
                    path = "/public/api/")
       @base_uri = URI.parse("https://#{subdomain}.#{root_domain}#{path}")
+
       @token = Token.new(@user, @key, @base_uri)
       @header = create_headers
     end
@@ -41,6 +42,13 @@ module Rescry
       TEXT
     end
 
+    # retrieve a single order
+    def order(id : String)
+      base_path = @base_uri.path.rstrip('/')
+      request = HTTP::Request.new("GET", "#{base_path}/order/#{id}")
+      execute(request)
+    end
+
     # retrieve a manifest summary
     def manifest(
          from : String? = nil,
@@ -48,14 +56,14 @@ module Rescry
          *, product_id : String? = nil,
          product_name : String? = nil
        )
+      base_path = @base_uri.path.rstrip('/')
+
       payload = {
         "from" => from,
         "to" => to,
         "productId" => product_id,
         "productName" => product_name
       }.compact.to_json
-
-      base_path = @base_uri.path.rstrip('/')
 
       request = HTTP::Request.new("POST", "#{base_path}/report/manifest/summary", @header, payload)
 
