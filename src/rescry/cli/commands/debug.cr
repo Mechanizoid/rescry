@@ -22,6 +22,12 @@ module Rescry
       def do_say_hi(name : String = "user")
         output "Hello, #{name}"
       end
+
+      @[Help("Retrieve a manifest from the Resmark Systems API")]
+      def do_manifest(from : String? = nil, to : String? = nil)
+        response = @client.manifest(from: from, to: to)
+        output "#{response.status}\n#{response.body}"
+      end
     end
   end
 end
