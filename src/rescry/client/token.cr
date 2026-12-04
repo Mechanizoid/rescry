@@ -14,6 +14,7 @@ module Rescry
 
       def initialize(@user : String, @key : String, base : URI)
         @endpoint = base.resolve("authenticate")
+        @endpoint_path = @endpoint.path.rstrip('/')
         @header = HTTP::Headers{
           "Content-Type" => "application/json",
           "Accept" => "application/json"
@@ -47,8 +48,19 @@ module Rescry
       end
 
       private def fetch
-        res = HTTP::Client.post(@endpoint, headers: @header, body: @payload)
-        @token = res.body
+        response = HTTP::Client.new(@endpoint) do |client|
+          # configure connection
+          client.before_request do |request|
+            request.headers["User-Agent"] = USER_AGENT
+          end
+          client.connect_timeout = 5.seconds
+          client.read_timeout = 15.seconds
+
+          # make request
+          client.post(@endpoint_path, headers: @header, body: @payload)
+        end
+
+        @token = response.body
         @timestamp = Time.utc
         @elapsed = Time.instant
       end
