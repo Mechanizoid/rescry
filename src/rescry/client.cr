@@ -14,17 +14,25 @@ module Rescry
     @connection : HTTP::Client?
     @header : HTTP::Headers
 
-    def initialize(@user, @key, @connection : HTTP::Client? = nil, *,
-                   subdomain = "app",
+    def initialize(@user,
+                   @key,
+                   @connection : HTTP::Client? = nil,
+                   *, subdomain = "app",
                    root_domain = "resmarksystems.com",
-                   path = "/public/api/")
+                   path = "/public/api/"
+                  )
       @base_uri = URI.parse("https://#{subdomain}.#{root_domain}#{path}")
 
       @token = Token.new(@user, @key, @base_uri)
       @header = create_headers
     end
 
-    def initialize(@user, @key, @base_uri : URI, @token : Token, @connection : HTTP::Client? = nil)
+    def initialize(@user,
+                   @key,
+                   @base_uri : URI,
+                   @token : Token,
+                   @connection : HTTP::Client? = nil
+                  )
       @header = create_headers
     end
 
