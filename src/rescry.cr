@@ -7,4 +7,5 @@ require "./rescry/**"
 
 module Rescry
   VERSION = "0.1.0"
+  USER_AGENT = "Rescry/#{VERSION}"
 end

@@ -85,6 +85,7 @@ module Rescry
         connection.exec(request)
       else
         HTTP::Client.new(@base_uri) do |connection|
+
           configure(connection)
           connection.exec(request)
         end
@@ -92,6 +93,10 @@ module Rescry
     end
 
     private def configure(client : HTTP::Client)
+      client.before_request do | request |
+        request.headers["User-Agent"] = USER_AGENT
+      end
+
       client.connect_timeout = 5.seconds
       client.read_timeout = 15.seconds
     end
