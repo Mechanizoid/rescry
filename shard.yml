@@ -11,6 +11,8 @@ targets:
 crystal: '>= 1.22.3'
 
 dependencies:
+  sqlite3:
+    github: crystal-lang/crystal-sqlite3
   reply:
     github: I3oris/reply
 
