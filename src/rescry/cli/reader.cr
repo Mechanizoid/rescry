@@ -23,7 +23,7 @@ module Rescry
 
       def highlight(expression : String) : String
         expression
-          .gsub(/\b(help|say_hi|manifest|order|print_connection|print_token)\b/,
+          .gsub(/\b(help|say_hi|manifest|order|print_connection|print_token|quit)\b/,
                         &.colorize(:red).bold)
       end
 
