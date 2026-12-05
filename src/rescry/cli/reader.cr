@@ -15,10 +15,16 @@ module Rescry
       end
 
       def prompt(io : IO, line_number : Int32, color : Bool) : Nil
-        io << "rescry".colorize.red.toggle(color)
+        io << "rescry".colorize(:light_magenta).toggle(color)
         io << ":"
         io << sprintf("%03d", line_number)
         io << "> "
+      end
+
+      def highlight(expression : String) : String
+        expression
+          .gsub(/\b(help|say_hi|manifest|order|print_connection|print_token)\b/,
+                        &.colorize(:red).bold)
       end
 
       def output(lines : String)
