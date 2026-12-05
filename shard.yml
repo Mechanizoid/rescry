@@ -16,4 +16,9 @@ dependencies:
   reply:
     github: I3oris/reply
 
+development_dependencies:
+  webmock:
+    github: manastech/webmock.cr
+    branch: master
+
 license: GPL-3.0-or-later
