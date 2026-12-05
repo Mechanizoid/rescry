@@ -53,7 +53,7 @@ module Rescry
     # retrieve a single order
     def order(id : String)
       base_path = @base_uri.path.rstrip('/')
-      request = HTTP::Request.new("GET", "#{base_path}/order/#{id}")
+      request = HTTP::Request.new("GET", "#{base_path}/order/#{id}", @header)
       execute(request)
     end
 
