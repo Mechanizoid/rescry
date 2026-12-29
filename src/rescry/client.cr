@@ -12,7 +12,6 @@ module Rescry
     @user : String
     @key : String
     @connection : HTTP::Client?
-    @header : HTTP::Headers
 
     def initialize(@user,
                    @key,
@@ -24,7 +23,6 @@ module Rescry
       @base_uri = URI.parse("https://#{subdomain}.#{root_domain}#{path}")
 
       @token = Token.new(@user, @key, @base_uri)
-      @header = create_headers
     end
 
     def initialize(@user,
@@ -33,7 +31,6 @@ module Rescry
                    @token : Token,
                    @connection : HTTP::Client? = nil
                   )
-      @header = create_headers
     end
 
     def token
@@ -53,7 +50,7 @@ module Rescry
     # retrieve a single order
     def order(id : String)
       base_path = @base_uri.path.rstrip('/')
-      request = HTTP::Request.new("GET", "#{base_path}/order/#{id}", @header)
+      request = HTTP::Request.new("GET", "#{base_path}/order/#{id}", header)
       execute(request)
     end
 
@@ -73,7 +70,7 @@ module Rescry
         "productName" => product_name
       }.compact.to_json
 
-      request = HTTP::Request.new("POST", "#{base_path}/report/manifest/summary", @header, payload)
+      request = HTTP::Request.new("POST", "#{base_path}/report/manifest/summary", header, payload)
 
       execute(request)
     end
@@ -109,7 +106,7 @@ module Rescry
       client.read_timeout = 15.seconds
     end
 
-    private def create_headers
+    private def header
       HTTP::Headers{
         "Content-Type" => "application/json",
         "Authorization" => "Bearer #{@token.value}"
