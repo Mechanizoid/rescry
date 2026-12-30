@@ -15,10 +15,6 @@ module Rescry
       def initialize(@user : String, @key : String, base : URI)
         @endpoint = base.resolve("authenticate")
         @endpoint_path = @endpoint.path.rstrip('/')
-        @header = HTTP::Headers{
-          "Content-Type" => "application/json",
-          "Accept" => "application/json"
-        }
         @payload = {
           username: @user,
           apikey: @key
@@ -56,8 +52,14 @@ module Rescry
           client.connect_timeout = 5.seconds
           client.read_timeout = 15.seconds
 
+          # configure the HTTP header
+          header = HTTP::Headers{
+            "Content-Type" => "application/json",
+            "Accept" => "application/json"
+          }
+
           # make request
-          client.post(@endpoint_path, headers: @header, body: @payload)
+          client.post(@endpoint_path, headers: header, body: @payload)
         end
 
         @token = response.body
